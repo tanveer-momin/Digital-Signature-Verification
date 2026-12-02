@@ -1,0 +1,9 @@
+
+Flask
+opencv-python
+joblib
+numpy
+pandas
+scikit-image
+scikit-learn
+

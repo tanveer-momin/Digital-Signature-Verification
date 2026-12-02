@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Digital Signature Verification
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family:
+                Inter,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #f7f9fb 0%,
+                    #f3f6f9 100%
+                );
+
+            color: #172033;
+        }
+
+        
+       
+
+        .page {
+            min-height: 100vh;
+        }
+
+             HEADER
+       
+
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid #e4e8ee;
+            padding: 46px 24px 42px;
+            text-align: center;
+            
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: auto;
+            display: flex;
+            text-align: center;
+            display: block;
+        }
+
+        .header h1 {
+            margin: 0;
+
+            font-size: 34px;
+            line-height: 1.2;
+            font-weight: 750;
+
+            letter-spacing: -0.8px;
+
+            color: #152033;
+        }
+
+        .header-subtitle {
+            margin: 12px auto 0;
+
+            max-width: 650px;
+
+            font-size: 12px;
+            line-height: 1.5;
+
+            color: #687588;
+        }
+
+        .container {
+            max-width: 1180px;
+
+            margin: 42px auto;
+
+            padding: 0 24px;
+        }
+
+       
+        .section-heading {
+            text-align: center;
+            margin-bottom: 27px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+
+            font-size: 22px;
+            font-weight: 750;
+
+            color: #172033;
+        }
+
+        .section-heading p {
+            margin: 8px auto 0;
+
+            max-width: 620px;
+
+            color: gray;
+
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+       
+        .upload-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+        
+
+        .upload-card {
+            background: #ffffff;
+
+            border: 1px solid #dfe5ec;
+
+            border-radius: 12px;
+
+            padding: 23px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(27, 45, 72, 0.035);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+        }
+
+        .upload-card:hover {
+            transform: translateY(-4px);
+
+            border-color: #c8d5e4;
+
+            box-shadow:
+                0 12px 28px
+                rgba(27, 45, 72, 0.09);
+        }
+
+        .card-top {
+            display: flex;
+
+            gap: 14px;
+
+            align-items: flex-start;
+        }
+
+        .step {
+            width: 31px;
+            height: 31px;
+
+            border: 1px solid #d4dce7;
+
+            border-radius: 8px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            color: #275a94;
+
+            background: #fbfcfe;
+
+            flex-shrink: 0;
+
+            transition:
+                background 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease;
+        }
+
+        .upload-card:hover .step {
+            background: #285b93;
+
+            color: #ffffff;
+
+            border-color: #285b93;
+        }
+
+        .label {
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 1.7px;
+
+            color: #8290a4;
+
+            margin-bottom: 5px;
+        }
+
+        .card-title {
+            font-size: 15px;
+
+            font-weight: 700;
+
+            color: #172033;
+        }
+
+        .card-description {
+            font-size: 11px;
+
+            color: #8792a3;
+
+            margin-top: 5px;
+        }
+
+       
+        .file-row {
+            margin-top: 20px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .choose-button {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 9px 18px;
+
+            border-radius: 5px;
+
+            background: #285b93;
+
+            color: #ffffff;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .choose-button:hover {
+            background: #214c7b;
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 5px 12px
+                rgba(40, 91, 147, 0.22);
+        }
+
+        .choose-button:active {
+            transform: translateY(0);
+        }
+
+        .file-name {
+            margin-top: 10px;
+
+            font-size: 10px;
+
+            color: #7d8797;
+
+            min-height: 14px;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+        }
+
+        
+        .preview-box {
+            margin-top: 16px;
+
+            height: 135px;
+
+            border: 1px dashed #ccd5e0;
+
+            border-radius: 8px;
+
+            background: #fcfdfe;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+
+            position: relative;
+
+            transition:
+                border-color 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .upload-card:hover .preview-box {
+            border-color: #b9c9da;
+
+            background: #fbfcfe;
+        }
+
+        .preview-box img {
+            max-width: 94%;
+            max-height: 94%;
+
+            object-fit: contain;
+
+            display: none;
+
+            animation:
+                previewIn 0.3s ease;
+        }
+
+        @keyframes previewIn {
+
+            from {
+                opacity: 0;
+                transform: scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+        }
+
+        .preview-placeholder {
+            font-size: 10px;
+
+            color: #9aa4b4;
+        }
+
+        
+
+        .status-box {
+            margin-top: 17px;
+
+            border-radius: 8px;
+
+            padding: 13px 16px;
+
+            border: 1px solid #dce4ed;
+
+            background: #ffffff;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            transition:
+                all 0.25s ease;
+        }
+
+        .status-icon {
+            width: 25px;
+            height: 25px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            background: #eef2f6;
+
+            color: #718096;
+
+            flex-shrink: 0;
+        }
+
+        .status-title {
+            font-size: 11px;
+
+            font-weight: 700;
+
+            color: #293448;
+        }
+
+        .status-description {
+            margin-top: 3px;
+
+            font-size: 10px;
+
+            color: #8a94a5;
+        }
+
+        .status-box.ready {
+            background: #eef8f2;
+
+            border-color: #cde8d8;
+        }
+
+        .status-box.ready .status-icon {
+            background: #d8efdf;
+
+            color: #26744a;
+        }
+
+       
+
+        .verify-button {
+            width: 100%;
+
+            margin-top: 14px;
+
+            height: 48px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            background: #285b93;
+
+            color: #ffffff;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease,
+                box-shadow 0.2s ease,
+                opacity 0.2s ease;
+        }
+
+        .verify-button:hover:not(:disabled) {
+            background: #214c7b;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 18px
+                rgba(40, 91, 147, 0.20);
+        }
+
+        .verify-button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .verify-button:disabled {
+            background: #b9c2ce;
+
+            cursor: not-allowed;
+
+            box-shadow: none;
+        }
+ 
+        .error-message {
+            display: none;
+
+            margin-top: 12px;
+
+            padding: 10px 14px;
+
+            border-radius: 6px;
+
+            background: #fff1f1;
+
+            border: 1px solid #f1d1d1;
+
+            color: #a33a3a;
+
+            font-size: 11px;
+        }
+
+       
+        .how-section {
+            margin-top: 50px;
+
+            background: #ffffff;
+
+            border: 1px solid #e1e6ed;
+
+            border-radius: 12px;
+
+            padding: 27px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(27, 45, 72, 0.025);
+        }
+
+        .how-title {
+            text-align: center;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            margin-bottom: 21px;
+        }
+
+        .pipeline {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 12px;
+        }
+
+        .pipeline-step {
+            border: 1px solid #e2e7ed;
+
+            border-radius: 8px;
+
+            padding: 16px;
+
+            background: #fafbfc;
+
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .pipeline-step:hover {
+            transform: translateY(-3px);
+
+            background: #ffffff;
+
+            border-color: #cbd7e5;
+
+            box-shadow:
+                0 8px 18px
+                rgba(27, 45, 72, 0.07);
+        }
+
+        .pipeline-number {
+            font-size: 10px;
+
+            font-weight: 700;
+
+            color: #2a5d96;
+
+            margin-bottom: 8px;
+        }
+
+        .pipeline-name {
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+        .pipeline-description {
+            margin-top: 5px;
+
+            font-size: 10px;
+
+            line-height: 1.5;
+
+            color: #7e899a;
+        }
+
+    
+
+        .analysis-overlay {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 9999;
+
+            background:
+                rgba(245, 248, 251, 0.96);
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            backdrop-filter: blur(7px);
+        }
+
+        .analysis-overlay.show {
+            display: flex;
+
+            animation:
+                overlayIn 0.25s ease;
+        }
+
+        @keyframes overlayIn {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+        .analysis-card {
+            width: min(430px, calc(100% - 40px));
+
+            background: #ffffff;
+
+            border: 1px solid #dfe6ee;
+
+            border-radius: 13px;
+
+            padding: 32px;
+
+            text-align: center;
+
+            box-shadow:
+                0 20px 60px
+                rgba(24, 43, 68, 0.14);
+
+            animation:
+                analysisCardIn 0.35s ease;
+        }
+
+        @keyframes analysisCardIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        .analysis-icon {
+            width: 48px;
+            height: 48px;
+
+            margin: 0 auto 17px;
+
+            border: 3px solid #dce5ef;
+
+            border-top-color: #285b93;
+
+            border-radius: 50%;
+
+            animation:
+                spin 0.9s linear infinite;
+        }
+
+        @keyframes spin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+        .analysis-title {
+            font-size: 18px;
+
+            font-weight: 750;
+
+            color: #172033;
+        }
+
+        .analysis-subtitle {
+            margin-top: 7px;
+
+            font-size: 11px;
+
+            color: #7b8798;
+        }
+
+        .analysis-steps {
+            margin-top: 24px;
+
+            text-align: left;
+
+            display: grid;
+
+            gap: 8px;
+        }
+
+        .analysis-step {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 9px 11px;
+
+            border-radius: 6px;
+
+            background: #f7f9fb;
+
+            color: #8994a5;
+
+            font-size: 10px;
+
+            transition:
+                all 0.25s ease;
+        }
+
+        .analysis-step.active {
+            color: #285b93;
+
+            background: #eef4fa;
+
+            font-weight: 700;
+        }
+
+        .analysis-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #c7d0db;
+
+            flex-shrink: 0;
+        }
+
+        .analysis-step.active .analysis-dot {
+            background: #285b93;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(40, 91, 147, 0.10);
+        }
+
+
+
+        @media (max-width: 800px) {
+
+            .upload-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pipeline {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .pipeline {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 36px 18px;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+
+
+    <header class="header">
+
+        <div class="header-inner">
+
+            <h1>
+                Digital Signature Verification
+            </h1>
+
+            <div class="header-subtitle">
+                A feature-based approach for reliable signature comparison and verification.
+            </div>
+
+        </div>
+
+    </header>
+
+
+    
+
+    <main class="container">
+
+
+
+        <div class="section-heading">
+
+            <h2>
+                Signature Verification
+            </h2>
+
+            <p>
+                Compare a known genuine signature with a questioned signature to determine their similarity.
+            </p>
+
+        </div>
+
+
+    
+
+        <div class="upload-grid">
+
+
+    
+
+            <div class="upload-card">
+
+                <div class="card-top">
+
+                    <div class="step">
+                        01
+                    </div>
+
+                    <div>
+
+                        <div class="label">
+                            REFERENCE
+                        </div>
+
+                        <div class="card-title">
+                            Reference Signature
+                        </div>
+
+                        <div class="card-description">
+                            Known genuine signature
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="file-row">
+
+                    <input
+                        type="file"
+                        id="reference"
+                        name="reference"
+                        class="file-input"
+                        accept=".png,.jpg,.jpeg,.bmp"
+                    >
+
+                    <label
+                        for="reference"
+                        class="choose-button"
+                    >
+                        Choose File
+                    </label>
+
+                    <div
+                        id="reference-name"
+                        class="file-name"
+                    >
+                        No file selected
+                    </div>
+
+                </div>
+
+
+                <div class="preview-box">
+
+                    <span
+                        id="reference-placeholder"
+                        class="preview-placeholder"
+                    >
+                        Signature preview
+                    </span>
+
+                    <img
+                        id="reference-preview"
+                        alt="Reference signature preview"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="upload-card">
+
+                <div class="card-top">
+
+                    <div class="step">
+                        02
+                    </div>
+
+                    <div>
+
+                        <div class="label">
+                            QUESTIONED
+                        </div>
+
+                        <div class="card-title">
+                            Questioned Signature
+                        </div>
+
+                        <div class="card-description">
+                            Signature under verification
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="file-row">
+
+                    <input
+                        type="file"
+                        id="questioned"
+                        name="questioned"
+                        class="file-input"
+                        accept=".png,.jpg,.jpeg,.bmp"
+                    >
+
+                    <label
+                        for="questioned"
+                        class="choose-button"
+                    >
+                        Choose File
+                    </label>
+
+                    <div
+                        id="questioned-name"
+                        class="file-name"
+                    >
+                        No file selected
+                    </div>
+
+                </div>
+
+
+                <div class="preview-box">
+
+                    <span
+                        id="questioned-placeholder"
+                        class="preview-placeholder"
+                    >
+                        Signature preview
+                    </span>
+
+                    <img
+                        id="questioned-preview"
+                        alt="Questioned signature preview"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="status-box"
+            class="status-box"
+        >
+
+            <div
+                id="status-icon"
+                class="status-icon"
+            >
+                !
+            </div>
+
+            <div>
+
+                <div
+                    id="status-title"
+                    class="status-title"
+                >
+                    Waiting for signatures
+                </div>
+
+                <div
+                    id="status-description"
+                    class="status-description"
+                >
+                    Upload both signature images to begin verification.
+                </div>
+
+            </div>
+
+        </div>
+
+
+       
+
+        <button
+            id="verify-button"
+            class="verify-button"
+            disabled
+        >
+            Verify Signature &nbsp; →
+        </button>
+
+
+
+        <div
+            id="error-message"
+            class="error-message"
+        ></div>
+
+
+        <section class="how-section">
+
+            <div class="how-title">
+                How the verification works
+            </div>
+
+            <div class="pipeline">
+
+                <div class="pipeline-step">
+
+                    <div class="pipeline-number">
+                        01
+                    </div>
+
+                    <div class="pipeline-name">
+                        Image Processing
+                    </div>
+
+                    <div class="pipeline-description">
+                        Images are normalized and prepared for consistent comparison.
+                    </div>
+
+                </div>
+
+
+                <div class="pipeline-step">
+
+                    <div class="pipeline-number">
+                        02
+                    </div>
+
+                    <div class="pipeline-name">
+                        Feature Extraction
+                    </div>
+
+                    <div class="pipeline-description">
+                        Important shape, pixel and structural characteristics are extracted.
+                    </div>
+
+                </div>
+
+
+                <div class="pipeline-step">
+
+                    <div class="pipeline-number">
+                        03
+                    </div>
+
+                    <div class="pipeline-name">
+                        Similarity Analysis
+                    </div>
+
+                    <div class="pipeline-description">
+                        Multiple comparison measures are combined into a single score.
+                    </div>
+
+                </div>
+
+
+                <div class="pipeline-step">
+
+                    <div class="pipeline-number">
+                        04
+                    </div>
+
+                    <div class="pipeline-name">
+                        Verification
+                    </div>
+
+                    <div class="pipeline-description">
+                        The similarity score is evaluated against the configured threshold.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<div
+    id="analysis-overlay"
+    class="analysis-overlay"
+>
+
+    <div class="analysis-card">
+
+        <div class="analysis-icon"></div>
+
+        <div class="analysis-title">
+            Analyzing Signatures
+        </div>
+
+        <div class="analysis-subtitle">
+            Comparing the submitted signatures. Please wait.
+        </div>
+
+
+        <div class="analysis-steps">
+
+            <div
+                id="analysis-step-1"
+                class="analysis-step active"
+            >
+
+                <span class="analysis-dot"></span>
+
+                Preparing signature images
+
+            </div>
+
+
+            <div
+                id="analysis-step-2"
+                class="analysis-step"
+            >
+
+                <span class="analysis-dot"></span>
+
+                Extracting signature features
+
+            </div>
+
+
+            <div
+                id="analysis-step-3"
+                class="analysis-step"
+            >
+
+                <span class="analysis-dot"></span>
+
+                Calculating similarity
+
+            </div>
+
+
+            <div
+                id="analysis-step-4"
+                class="analysis-step"
+            >
+
+                <span class="analysis-dot"></span>
+
+                Generating verification result
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    
+    const referenceInput =
+        document.getElementById("reference");
+
+    const questionedInput =
+        document.getElementById("questioned");
+
+    const referenceName =
+        document.getElementById("reference-name");
+
+    const questionedName =
+        document.getElementById("questioned-name");
+
+    const referencePreview =
+        document.getElementById("reference-preview");
+
+    const questionedPreview =
+        document.getElementById("questioned-preview");
+
+    const referencePlaceholder =
+        document.getElementById(
+            "reference-placeholder"
+        );
+
+    const questionedPlaceholder =
+        document.getElementById(
+            "questioned-placeholder"
+        );
+
+    const statusBox =
+        document.getElementById("status-box");
+
+    const statusIcon =
+        document.getElementById("status-icon");
+
+    const statusTitle =
+        document.getElementById("status-title");
+
+    const statusDescription =
+        document.getElementById(
+            "status-description"
+        );
+
+    const verifyButton =
+        document.getElementById(
+            "verify-button"
+        );
+
+    const errorMessage =
+        document.getElementById(
+            "error-message"
+        );
+
+    const analysisOverlay =
+        document.getElementById(
+            "analysis-overlay"
+        );
+
+
+    
+
+    function hasFile(input) {
+
+        if (!input) {
+            return false;
+        }
+
+        if (!input.files) {
+            return false;
+        }
+
+        if (input.files.length !== 1) {
+            return false;
+        }
+
+        const file = input.files[0];
+
+        if (!file) {
+            return false;
+        }
+
+        if (!file.name) {
+            return false;
+        }
+
+        if (file.name.trim() === "") {
+            return false;
+        }
+
+        if (file.size <= 0) {
+            return false;
+        }
+
+        return true;
+    }
+
+
+
+    function updatePreview(
+        input,
+        nameElement,
+        imageElement,
+        placeholderElement
+    ) {
+
+        if (!hasFile(input)) {
+
+            nameElement.textContent =
+                "No file selected";
+
+            imageElement.removeAttribute(
+                "src"
+            );
+
+            imageElement.style.display =
+                "none";
+
+            placeholderElement.style.display =
+                "block";
+
+            return;
+        }
+
+        const file =
+            input.files[0];
+
+        nameElement.textContent =
+            file.name;
+
+        const reader =
+            new FileReader();
+
+        reader.onload = function(event) {
+
+            imageElement.src =
+                event.target.result;
+
+            imageElement.style.display =
+                "block";
+
+            placeholderElement.style.display =
+                "none";
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+
+    
+
+    function updateReadiness() {
+
+        const referenceReady =
+            hasFile(referenceInput);
+
+        const questionedReady =
+            hasFile(questionedInput);
+
+
+        if (
+            !referenceReady
+            && !questionedReady
+        ) {
+
+            statusBox.classList.remove(
+                "ready"
+            );
+
+            statusIcon.textContent =
+                "!";
+
+            statusTitle.textContent =
+                "Waiting for signatures";
+
+            statusDescription.textContent =
+                "Upload both signature images to begin verification.";
+
+            verifyButton.disabled =
+                true;
+
+            return;
+        }
+
+
+        if (
+            referenceReady
+            && !questionedReady
+        ) {
+
+            statusBox.classList.remove(
+                "ready"
+            );
+
+            statusIcon.textContent =
+                "1";
+
+            statusTitle.textContent =
+                "1 of 2 signatures loaded";
+
+            statusDescription.textContent =
+                "Upload the questioned signature to continue.";
+
+            verifyButton.disabled =
+                true;
+
+            return;
+        }
+
+
+        if (
+            !referenceReady
+            && questionedReady
+        ) {
+
+            statusBox.classList.remove(
+                "ready"
+            );
+
+            statusIcon.textContent =
+                "1";
+
+            statusTitle.textContent =
+                "1 of 2 signatures loaded";
+
+            statusDescription.textContent =
+                "Upload the reference signature to continue.";
+
+            verifyButton.disabled =
+                true;
+
+            return;
+        }
+
+
+        statusBox.classList.add(
+            "ready"
+        );
+
+        statusIcon.textContent =
+            "✓";
+
+        statusTitle.textContent =
+            "Both signatures ready";
+
+        statusDescription.textContent =
+            "The verification system is ready to analyze the submitted images.";
+
+        verifyButton.disabled =
+            false;
+    }
+
+
+   
+
+    referenceInput.addEventListener(
+        "change",
+        function() {
+
+            updatePreview(
+                referenceInput,
+                referenceName,
+                referencePreview,
+                referencePlaceholder
+            );
+
+            updateReadiness();
+
+        }
+    );
+
+
+    questionedInput.addEventListener(
+        "change",
+        function() {
+
+            updatePreview(
+                questionedInput,
+                questionedName,
+                questionedPreview,
+                questionedPlaceholder
+            );
+
+            updateReadiness();
+
+        }
+    );
+
+
+    
+    function showError(message) {
+
+        errorMessage.textContent =
+            message;
+
+        errorMessage.style.display =
+            "block";
+    }
+
+
+    function hideError() {
+
+        errorMessage.textContent =
+            "";
+
+        errorMessage.style.display =
+            "none";
+    }
+
+
+    
+
+    function runAnalysisAnimation() {
+
+        const steps = [
+
+            document.getElementById(
+                "analysis-step-1"
+            ),
+
+            document.getElementById(
+                "analysis-step-2"
+            ),
+
+            document.getElementById(
+                "analysis-step-3"
+            ),
+
+            document.getElementById(
+                "analysis-step-4"
+            )
+
+        ];
+
+
+        steps.forEach(
+            step => step.classList.remove(
+                "active"
+            )
+        );
+
+
+        steps[0].classList.add(
+            "active"
+        );
+
+
+        setTimeout(
+            function() {
+
+                steps[0].classList.remove(
+                    "active"
+                );
+
+                steps[1].classList.add(
+                    "active"
+                );
+
+            },
+            450
+        );
+
+
+        setTimeout(
+            function() {
+
+                steps[1].classList.remove(
+                    "active"
+                );
+
+                steps[2].classList.add(
+                    "active"
+                );
+
+            },
+            900
+        );
+
+
+        setTimeout(
+            function() {
+
+                steps[2].classList.remove(
+                    "active"
+                );
+
+                steps[3].classList.add(
+                    "active"
+                );
+
+            },
+            1350
+        );
+
+    }
+
+
+    verifyButton.addEventListener(
+        "click",
+        async function() {
+
+            hideError();
+
+
+       
+            if (
+                !hasFile(referenceInput)
+                || !hasFile(questionedInput)
+            ) {
+
+                updateReadiness();
+
+                showError(
+                    "Please select both signature images before verification."
+                );
+
+                return;
+            }
+
+
+           
+            verifyButton.disabled =
+                true;
+
+            verifyButton.textContent =
+                "Analyzing Signatures...";
+
+
+            
+            analysisOverlay.classList.add(
+                "show"
+            );
+
+            runAnalysisAnimation();
+
+
+            const formData =
+                new FormData();
+
+
+            formData.append(
+                "reference",
+                referenceInput.files[0]
+            );
+
+
+            formData.append(
+                "questioned",
+                questionedInput.files[0]
+            );
+
+
+            try {
+
+                
+
+                const requestPromise =
+                    fetch(
+                        "/verify",
+                        {
+                            method: "POST",
+                            body: formData
+                        }
+                    );
+
+
+                const minimumDelay =
+                    new Promise(
+                        resolve =>
+                            setTimeout(
+                                resolve,
+                                1800
+                            )
+                    );
+
+
+                const results =
+                    await Promise.all([
+                        requestPromise,
+                        minimumDelay
+                    ]);
+
+
+                const response =
+                    results[0];
+
+
+                const data =
+                    await response.json();
+
+
+                if (
+                    !response.ok
+                    || !data.success
+                ) {
+
+                    throw new Error(
+                        data.error
+                        || "Verification failed."
+                    );
+
+                }
+
+
+            
+                await new Promise(
+                    resolve =>
+                        setTimeout(
+                            resolve,
+                            350
+                        )
+                );
+
+
+                window.location.href =
+                    data.redirect;
+
+            }
+
+            catch (error) {
+
+                analysisOverlay.classList.remove(
+                    "show"
+                );
+
+                showError(
+                    error.message
+                    || "Unable to verify the signatures."
+                );
+
+                verifyButton.disabled =
+                    false;
+
+                verifyButton.textContent =
+                    "Verify Signature  →";
+
+                updateReadiness();
+
+            }
+
+        }
+    );
+
+
+    
+updateReadiness();
+
+</script>
+
+
+</body>
+
+</html>

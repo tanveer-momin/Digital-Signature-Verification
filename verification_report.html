@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Verification Report
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            font-family:
+                Inter,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #f7f9fb 0%,
+                    #f3f6f9 100%
+                );
+
+            color: #172033;
+        }
+
+        /* ====================================================
+           HEADER
+        ==================================================== */
+
+        .header {
+            background: #ffffff;
+
+            border-bottom: 1px solid #e3e8ef;
+
+            padding: 44px 24px 40px;
+
+            text-align: center;
+        }
+
+        .header-inner {
+            max-width: 900px;
+
+            margin: auto;
+        }
+
+        .header h1 {
+            margin: 0;
+
+            font-size: 32px;
+
+            font-weight: 750;
+
+            letter-spacing: -0.7px;
+        }
+
+        .subtitle {
+            margin-top: 10px;
+
+            font-size: 12px;
+
+            color: #748196;
+        }
+
+        /* ====================================================
+           MAIN
+        ==================================================== */
+
+        .container {
+            max-width: 1100px;
+
+            margin: 40px auto;
+
+            padding: 0 22px;
+        }
+
+        /* ====================================================
+           REPORT INFO
+        ==================================================== */
+
+        .report-top {
+            background: #ffffff;
+
+            border: 1px solid #dfe5ec;
+
+            border-radius: 12px;
+
+            padding: 24px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(27, 45, 72, 0.035);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .report-top:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 26px
+                rgba(27, 45, 72, 0.07);
+        }
+
+        .report-label {
+            font-size: 10px;
+
+            letter-spacing: 1.6px;
+
+            color: #8792a3;
+
+            font-weight: 700;
+        }
+
+        .report-id {
+            margin-top: 7px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+        }
+
+        .report-time {
+            margin-top: 5px;
+
+            font-size: 11px;
+
+            color: #7d8797;
+        }
+
+        /* ====================================================
+           RESULT
+        ==================================================== */
+
+        .result-card {
+            margin-top: 18px;
+
+            border-radius: 12px;
+
+            padding: 28px;
+
+            background: #ffffff;
+
+            border: 1px solid #dfe5ec;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 26px
+                rgba(27, 45, 72, 0.07);
+        }
+
+        .result-status {
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            color: #788496;
+        }
+
+        .prediction {
+            margin-top: 8px;
+
+            font-size: 34px;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+        }
+
+        .prediction.genuine {
+            color: #23734a;
+        }
+
+        .prediction.forged {
+            color: #b03d3d;
+        }
+
+        .message {
+            margin-top: 8px;
+
+            max-width: 700px;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            color: #707c8e;
+        }
+
+        /* ====================================================
+           SECTIONS
+        ==================================================== */
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .section-title {
+            font-size: 16px;
+
+            font-weight: 700;
+
+            margin-bottom: 14px;
+        }
+
+        /* ====================================================
+           SIGNATURES
+        ==================================================== */
+
+        .signature-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 16px;
+        }
+
+        .signature-card {
+            background: #ffffff;
+
+            border: 1px solid #dfe5ec;
+
+            border-radius: 10px;
+
+            padding: 18px;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+        }
+
+        .signature-card:hover {
+            transform: translateY(-4px);
+
+            border-color: #cbd7e5;
+
+            box-shadow:
+                0 10px 24px
+                rgba(27, 45, 72, 0.08);
+        }
+
+        .signature-title {
+            font-size: 11px;
+
+            font-weight: 700;
+
+            color: #4f5b6e;
+
+            margin-bottom: 12px;
+        }
+
+        .signature-image {
+            height: 170px;
+
+            border: 1px dashed #d2dbe5;
+
+            border-radius: 7px;
+
+            background: #fcfdfe;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            overflow: hidden;
+        }
+
+        .signature-image img {
+            max-width: 94%;
+
+            max-height: 94%;
+
+            object-fit: contain;
+
+            transition:
+                transform 0.3s ease;
+        }
+
+        .signature-card:hover
+        .signature-image img {
+            transform: scale(1.025);
+        }
+
+        /* ====================================================
+           PIPELINE
+        ==================================================== */
+
+        .pipeline {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 12px;
+        }
+
+        .pipeline-card {
+            background: #ffffff;
+
+            border: 1px solid #dfe5ec;
+
+            border-radius: 9px;
+
+            padding: 16px;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+        }
+
+        .pipeline-card:hover {
+            transform: translateY(-4px);
+
+            border-color: #cbd7e5;
+
+            box-shadow:
+                0 9px 20px
+                rgba(27, 45, 72, 0.07);
+        }
+
+        .pipeline-number {
+            font-size: 10px;
+
+            font-weight: 700;
+
+            color: #2b5d96;
+        }
+
+        .pipeline-title {
+            margin-top: 7px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+        .pipeline-text {
+            margin-top: 5px;
+
+            font-size: 10px;
+
+            line-height: 1.5;
+
+            color: #7f899a;
+        }
+
+        /* ====================================================
+           TECHNICAL
+        ==================================================== */
+
+        .technical {
+            background: #ffffff;
+
+            border: 1px solid #dfe5ec;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            transition:
+                box-shadow 0.25s ease;
+        }
+
+        .technical:hover {
+            box-shadow:
+                0 8px 22px
+                rgba(27, 45, 72, 0.06);
+        }
+
+        .technical-row {
+            display: grid;
+
+            grid-template-columns: 220px 1fr;
+
+            padding: 13px 17px;
+
+            border-bottom: 1px solid #edf0f4;
+
+            font-size: 11px;
+
+            transition:
+                background 0.2s ease;
+        }
+
+        .technical-row:hover {
+            background: #fafbfd;
+        }
+
+        .technical-row:last-child {
+            border-bottom: none;
+        }
+
+        .technical-label {
+            color: #7d8797;
+        }
+
+        .technical-value {
+            font-weight: 600;
+        }
+
+        /* ====================================================
+           BUTTONS
+        ==================================================== */
+
+        .actions {
+            margin-top: 28px;
+
+            display: flex;
+
+            gap: 10px;
+        }
+
+        .button {
+            text-decoration: none;
+
+            border-radius: 6px;
+
+            padding: 12px 20px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            display: inline-block;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .primary {
+            background: #285b93;
+
+            color: white;
+        }
+
+        .primary:hover {
+            background: #214c7b;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 7px 16px
+                rgba(40, 91, 147, 0.20);
+        }
+
+        .secondary {
+            background: white;
+
+            color: #285b93;
+
+            border: 1px solid #d5dde7;
+        }
+
+        .secondary:hover {
+            background: #f7f9fb;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 6px 14px
+                rgba(27, 45, 72, 0.07);
+        }
+
+        /* ====================================================
+           RESPONSIVE
+        ==================================================== */
+
+        @media (max-width: 800px) {
+
+            .signature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pipeline {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .report-top {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .pipeline {
+                grid-template-columns: 1fr;
+            }
+
+            .technical-row {
+                grid-template-columns: 1fr;
+
+                gap: 5px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .button {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ========================================================
+     HEADER
+========================================================= -->
+
+<header class="header">
+
+    <div class="header-inner">
+
+        <h1>
+            Digital Signature Verification
+        </h1>
+
+        <div class="subtitle">
+            Signature comparison, feature analysis and verification result.
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ========================================================
+     MAIN
+========================================================= -->
+
+<main class="container">
+
+
+    <!-- REPORT INFORMATION -->
+
+    <div class="report-top">
+
+        <div>
+
+            <div class="report-label">
+                VERIFICATION ID
+            </div>
+
+            <div class="report-id">
+                {{ result.verification_id }}
+            </div>
+
+            <div class="report-time">
+                {{ result.verification_time }}
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="report-label">
+                DECISION THRESHOLD
+            </div>
+
+            <div class="report-id">
+                {{ result.threshold }}%
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULT -->
+
+    <div class="result-card">
+
+        <div class="result-status">
+            VERIFICATION RESULT
+        </div>
+
+        <div
+            class="prediction {% if result.prediction == 'GENUINE' %}genuine{% else %}forged{% endif %}"
+        >
+
+            {{ result.prediction }}
+
+        </div>
+
+        <div class="message">
+            {{ result.message }}
+        </div>
+
+    </div>
+
+
+    <!-- SIGNATURE COMPARISON -->
+
+    <section class="section">
+
+        <div class="section-title">
+            Signature Comparison
+        </div>
+
+        <div class="signature-grid">
+
+
+            <div class="signature-card">
+
+                <div class="signature-title">
+                    REFERENCE SIGNATURE
+                </div>
+
+                <div class="signature-image">
+
+                    <img
+                        src="{{ url_for(
+                            'uploaded_file',
+                            filename=result.reference_filename
+                        ) }}"
+                        alt="Reference signature"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="signature-card">
+
+                <div class="signature-title">
+                    QUESTIONED SIGNATURE
+                </div>
+
+                <div class="signature-image">
+
+                    <img
+                        src="{{ url_for(
+                            'uploaded_file',
+                            filename=result.questioned_filename
+                        ) }}"
+                        alt="Questioned signature"
+                    >
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- PIPELINE -->
+
+    <section class="section">
+
+        <div class="section-title">
+            Verification Pipeline
+        </div>
+
+        <div class="pipeline">
+
+
+            <div class="pipeline-card">
+
+                <div class="pipeline-number">
+                    01
+                </div>
+
+                <div class="pipeline-title">
+                    Preprocessing
+                </div>
+
+                <div class="pipeline-text">
+                    Grayscale conversion, normalization, noise reduction and thresholding.
+                </div>
+
+            </div>
+
+
+            <div class="pipeline-card">
+
+                <div class="pipeline-number">
+                    02
+                </div>
+
+                <div class="pipeline-title">
+                    Signature Extraction
+                </div>
+
+                <div class="pipeline-text">
+                    The signature region is detected and isolated from the uploaded image.
+                </div>
+
+            </div>
+
+
+            <div class="pipeline-card">
+
+                <div class="pipeline-number">
+                    03
+                </div>
+
+                <div class="pipeline-title">
+                    Feature Comparison
+                </div>
+
+                <div class="pipeline-text">
+                    Pixel, shape and structural characteristics are compared.
+                </div>
+
+            </div>
+
+
+            <div class="pipeline-card">
+
+                <div class="pipeline-number">
+                    04
+                </div>
+
+                <div class="pipeline-title">
+                    Final Decision
+                </div>
+
+                <div class="pipeline-text">
+                    The combined similarity score is evaluated against the verification threshold.
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- TECHNICAL -->
+
+    <section class="section">
+
+        <div class="section-title">
+            Technical Analysis
+        </div>
+
+        <div class="technical">
+
+
+            <div class="technical-row">
+
+                <div class="technical-label">
+                    Pixel Similarity
+                </div>
+
+                <div class="technical-value">
+                    {{ result.pixel_score }}%
+                </div>
+
+            </div>
+
+
+            <div class="technical-row">
+
+                <div class="technical-label">
+                    Shape Similarity
+                </div>
+
+                <div class="technical-value">
+                    {{ result.shape_score }}%
+                </div>
+
+            </div>
+
+
+            <div class="technical-row">
+
+                <div class="technical-label">
+                    Structural Similarity
+                </div>
+
+                <div class="technical-value">
+                    {{ result.structural_score }}%
+                </div>
+
+            </div>
+
+
+            <div class="technical-row">
+
+                <div class="technical-label">
+                    Decision Rule
+                </div>
+
+                <div class="technical-value">
+                    Similarity Score ≥ {{ result.threshold }}% → GENUINE
+                </div>
+
+            </div>
+
+
+            <div class="technical-row">
+
+                <div class="technical-label">
+                    Accepted Formats
+                </div>
+
+                <div class="technical-value">
+                    PNG, JPG, JPEG, BMP
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ACTIONS -->
+
+    <div class="actions">
+
+        <a
+            href="/"
+            class="button primary"
+        >
+            Verify Another Signature
+        </a>
+
+        <a
+            href="/clear"
+            class="button secondary"
+        >
+            Start New Verification
+        </a>
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>
